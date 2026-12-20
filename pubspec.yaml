@@ -1,0 +1,26 @@
+name: twizerane
+description: Plateforme numerique de prevention des accusations de sorcellerie, reconciliation familiale, protection des personnes et acces aux soins (FR/RN, hors-ligne).
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.6
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^3.0.0
+  flutter_launcher_icons: ^0.14.1
+
+flutter_launcher_icons:
+  android: true
+  ios: false
+  image_path: "Twizerane.jpeg"
+
+flutter:
+  uses-material-design: true
