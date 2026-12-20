@@ -5,6 +5,16 @@ void main() {
   runApp(const TwizeraneApp());
 }
 
+class TwizeraneRequest {
+  final String reason;
+  final String details;
+
+  const TwizeraneRequest({
+    required this.reason,
+    required this.details,
+  });
+}
+
 class TwizeraneApp extends StatefulWidget {
   const TwizeraneApp({super.key});
 
@@ -15,7 +25,7 @@ class TwizeraneApp extends StatefulWidget {
 class _TwizeraneAppState extends State<TwizeraneApp> {
   bool _isKirundi = false;
   bool _entered = false;
-  final List> _requests = [];
+  final List<TwizeraneRequest> _requests = [];
 
   @override
   Widget build(BuildContext context) {
@@ -43,7 +53,10 @@ class _TwizeraneAppState extends State<TwizeraneApp> {
               onLanguageChanged: (v) => setState(() => _isKirundi = v),
               onAddRequest: (reason, details) {
                 setState(() {
-                  _requests.insert(0, {'reason': reason, 'details': details});
+                  _requests.insert(
+                    0,
+                    TwizeraneRequest(reason: reason, details: details),
+                  );
                 });
               },
               onBackHome: () => setState(() => _entered = false),
@@ -147,7 +160,7 @@ class TwizeraneWelcomeScreen extends StatelessWidget {
 
 class TwizeraneMainShell extends StatefulWidget {
   final bool isKirundi;
-  final List> requests;
+  final List<TwizeraneRequest> requests;
   final ValueChanged<bool> onLanguageChanged;
   final void Function(String reason, String details) onAddRequest;
   final VoidCallback onBackHome;
@@ -275,7 +288,7 @@ class TwizeranePeaceScreen extends StatelessWidget {
 
 class TwizeraneProtectionScreen extends StatefulWidget {
   final bool isKirundi;
-  final List> requests;
+  final List<TwizeraneRequest> requests;
   final void Function(String reason, String details) onAddRequest;
 
   const TwizeraneProtectionScreen({
@@ -415,7 +428,7 @@ class TwizeraneHealthScreen extends StatelessWidget {
 
 class TwizeraneSummaryScreen extends StatelessWidget {
   final bool isKirundi;
-  final List> requests;
+  final List<TwizeraneRequest> requests;
   const TwizeraneSummaryScreen({super.key, required this.isKirundi, required this.requests});
 
   @override
@@ -454,8 +467,8 @@ class TwizeraneSummaryScreen extends StatelessWidget {
                 margin: const EdgeInsets.only(bottom: 8),
                 child: ListTile(
                   leading: const Icon(Icons.shield, color: Color(0xFF00695C)),
-                  title: Text(r['reason'] ?? '', style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14)),
-                  subtitle: Text(r['details'] ?? ''),
+                  title: Text(r.reason, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14)),
+                  subtitle: Text(r.details),
                 ),
               )),
       ],
